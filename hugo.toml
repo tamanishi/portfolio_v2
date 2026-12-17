@@ -1,4 +1,5 @@
 baseurl = "https://tamanishi.net"
+title = "Masayuki Sunahara"
 languageCode = "en-us"
 
 [module]
@@ -9,11 +10,13 @@ path = "github.com/adityatelange/hugo-PaperMod"
 disableThemeToggle = true
 defaultTheme = "dark"
 author = "Masayuki Sunahara"
+description = "Software, self-made keyboards, and so on."
+images = ["images/avatar_256_waifu2x.png"]
 
 [params.profileMode]
 enabled = true
 title = "Masayuki Sunahara"
-subtitle = "Software, self made keyboards and so."
+subtitle = "Software, self-made keyboards, and so on."
 imageUrl = "images/avatar_256_waifu2x.webp"
 imageWidth = 200
 imageHeight = 200

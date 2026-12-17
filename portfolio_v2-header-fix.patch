@@ -1,0 +1,22 @@
+diff --git a/assets/css/extended/custom.css b/assets/css/extended/custom.css
+index 847b017..92688c4 100644
+--- a/assets/css/extended/custom.css
++++ b/assets/css/extended/custom.css
+@@ -59,10 +59,14 @@ body {
+ 
+ main {
+     flex: 1;
+-    display: flex;
+-    align-items: center;
+-    justify-content: center;
+     width: 100%;
+     box-sizing: border-box;
+ }
+ 
++.header {
++    display: none;
++}
++
++.profile {
++    min-height: calc(100dvh - 140px);
++}
