@@ -1,0 +1,45 @@
+name: Site check
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+
+      # build.sh installs Hugo/Dart Sass under $BUILD_HOME (default
+      # /opt/buildhome on Cloudflare). Point it at a writable directory
+      # so the exact same build script runs here.
+      - name: Build site
+        env:
+          BUILD_HOME: ${{ runner.temp }}/buildhome
+        run: ./build.sh
+
+      - name: Smoke check output
+        run: |
+          set -euo pipefail
+          test -f public/index.html
+          grep -q "Masayuki Sunahara" public/index.html
+          grep -q "Software, self-made keyboards, and so on." public/index.html
+          grep -q 'property="og:image" content="https://tamanishi.net/images/ogp.jpg"' public/index.html
+          test -f public/images/ogp.jpg
+          # The stylesheet referenced from the top page must exist in the output.
+          css="$(grep -oE 'href="?[^" >]+\.css[^" >]*' public/index.html | head -1 | sed -E 's/^href="?//; s/"$//; s/\?.*$//')"
+          test -n "$css"
+          test -f "public/${css#/}"
+          # Sanity bound on total output size (currently well under 1 MB).
+          size_kb="$(du -sk public | cut -f1)"
+          echo "public/ size: ${size_kb} KiB"
+          test "$size_kb" -lt 5120
