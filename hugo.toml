@@ -11,7 +11,7 @@ disableThemeToggle = true
 defaultTheme = "dark"
 author = "Masayuki Sunahara"
 description = "Software, self-made keyboards, and so on."
-images = ["images/avatar_256_waifu2x.png"]
+images = ["images/ogp.jpg"]
 
 [params.profileMode]
 enabled = true
