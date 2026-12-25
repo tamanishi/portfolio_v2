@@ -1,0 +1,80 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard"
+  ],
+  "timezone": "Asia/Tokyo",
+  "enabledManagers": [
+    "gomod",
+    "regex",
+    "github-actions"
+  ],
+  "schedule": [
+    "before 9am on the first day of the month"
+  ],
+  "minimumReleaseAge": "7 days",
+  "prConcurrentLimit": 2,
+  "prHourlyLimit": 1,
+  "labels": [
+    "dependencies"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Track HUGO_VERSION in build.sh against Hugo GitHub releases",
+      "managerFilePatterns": [
+        "/^build\\.sh$/"
+      ],
+      "matchStrings": [
+        "HUGO_VERSION=(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+)"
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "gohugoio/hugo",
+      "extractVersionTemplate": "^v(?<version>.*)$"
+    },
+    {
+      "customType": "regex",
+      "description": "Track DART_SASS_VERSION in build.sh against Dart Sass GitHub releases",
+      "managerFilePatterns": [
+        "/^build\\.sh$/"
+      ],
+      "matchStrings": [
+        "DART_SASS_VERSION=(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+)"
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "sass/dart-sass"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Hugo, Dart Sass and PaperMod move together in one monthly PR. PaperMod requires a minimum Hugo version, so updating the theme alone can break the build.",
+      "matchDepNames": [
+        "gohugoio/hugo",
+        "sass/dart-sass",
+        "github.com/adityatelange/hugo-PaperMod"
+      ],
+      "groupName": "Hugo and PaperMod",
+      "groupSlug": "hugo-and-papermod",
+      "automerge": false
+    },
+    {
+      "description": "Keep go.mod/go.sum tidy after PaperMod updates",
+      "matchManagers": [
+        "gomod"
+      ],
+      "postUpdateOptions": [
+        "gomodTidy"
+      ]
+    },
+    {
+      "description": "GitHub Actions used by the site check workflow, updated in the same monthly cadence",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "groupName": "GitHub Actions",
+      "groupSlug": "github-actions",
+      "automerge": false
+    }
+  ]
+}
